@@ -5,7 +5,7 @@ import {
   getTodos,
   updateTodo,
 } from "../controllers/todos.controller.js";
-import { body, param } from "express-validator";
+import { body, param, query } from "express-validator";
 import { validate } from "../middleware/validate.middleware.js";
 import { authenticateToken } from "../middleware/auth.middleware.js";
 
@@ -16,6 +16,7 @@ router.get("/", authenticateToken, getTodos);
 router.post(
   "/",
   authenticateToken,
+  query("status").optional().isIn(["todo", "in progress", "done"]),
   body("title").trim().notEmpty().withMessage("Title is required"),
   body("description").optional().isString(),
   body("status").isIn(["todo", "in progress", "done"]),
