@@ -5,6 +5,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import InputGroup from "../InputGroup";
 import Button from "../Button";
+import { useMutation } from "@tanstack/react-query";
+import { requestInit, sendRequest } from "@/src/http";
+import { queryClient } from "@/src/http/queryClient";
 
 export default function TaskForm({
   onDone,
@@ -24,14 +27,24 @@ export default function TaskForm({
 
   const [serverError, setServerError] = useState<string | null>(null);
 
-  async function onSubmit(fields: TaskFormFields) {
-    // ...
-    onDone();
-  }
+  const { mutate } = useMutation({
+    mutationFn: (data: TaskFormFields) =>
+      sendRequest(
+        task ? `/todos/${task.id}` : "/todos",
+        requestInit(task ? "PATCH" : "POST", data),
+      ),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["todos"] });
+      onDone();
+    },
+    onError: (err: any) => {
+      setServerError(err.message || "Action failed.");
+    },
+  });
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit((data) => mutate(data))}
       className="bg-olive-700 p-5 rounded-xl w-full max-w-sm shadow flex flex-col gap-4 min-w-sm"
     >
       <h1 className="font-semibold text-2xl text-center">

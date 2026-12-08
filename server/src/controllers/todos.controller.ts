@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import prisma from "../config/database.js";
+
 export async function getTodos(
   req: Request,
   res: Response,
@@ -7,7 +8,19 @@ export async function getTodos(
 ) {
   if (!req.user) return res.status(401).json({ message: "Not authenticated" });
 
-  const todos = await prisma.todo.findMany({ where: { userId: req.user.id } });
+  const allowed = ["todo", "in progress", "done"] as const;
+  type Status = (typeof allowed)[number];
+
+  const raw = req.query.status;
+  const status =
+    typeof raw === "string" && (allowed as readonly string[]).includes(raw)
+      ? (raw as Status)
+      : undefined;
+
+  const todos = await prisma.todo.findMany({
+    where: { userId: req.user.id, ...(status && { status }) },
+  });
+
   return res.json({ todos });
 }
 
@@ -22,7 +35,6 @@ export async function createTodo(
   const created = await prisma.todo.create({
     data: { title, description, status, userId: req.user.id },
   });
-  console.log(created);
   return res.status(201).json({ todo: created });
 }
 

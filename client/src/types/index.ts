@@ -4,3 +4,8 @@ export interface Todo {
   description: string;
   status: "todo" | "in progress" | "done";
 }
+
+export interface User {
+  name: string;
+  email: string;
+}
