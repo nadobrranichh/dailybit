@@ -17,6 +17,14 @@ export const registerFormSchema = z
     path: ["repeatPassword"],
   });
 
+export const taskFormSchema = z.object({
+  title: z.string().max(30),
+  description: z.string().max(200),
+  status: z.enum(["todo", "in progress", "done"]),
+});
+
 export type LoginFormFields = z.infer<typeof loginSchema>;
 
 export type RegisterFormFields = z.infer<typeof registerFormSchema>;
+
+export type TaskFormFields = z.infer<typeof taskFormSchema>;
