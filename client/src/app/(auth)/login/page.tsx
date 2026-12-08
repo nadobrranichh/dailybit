@@ -1,4 +1,5 @@
 "use client";
+import Button from "@/src/components/Button";
 import InputGroup from "@/src/components/InputGroup";
 import { LoginFormFields, loginSchema } from "@/src/zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -48,13 +49,13 @@ export default function LoginPage() {
           error={errors.password}
           {...register("password")}
         />
-        <button
+        <Button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded bg-black py-2 text-white disabled:opacity-50"
+          className="w-full disabled:opacity-50"
         >
           {isSubmitting ? "Logging in..." : "Log in"}
-        </button>
+        </Button>
       </form>
     </main>
   );
