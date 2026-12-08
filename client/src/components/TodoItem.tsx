@@ -18,7 +18,7 @@ export default function TodoItem({ todo }: { todo: Todo }) {
   const [openModal, setOpenModal] = useState<"edit" | "delete" | null>(null);
 
   return (
-    <div className="w-full bg-olive-700 rounded-xl py-5">
+    <div className="w-full max-w-md bg-olive-700 rounded-xl py-5">
       <h2 className="font-semibold text-center text-olive-200 text-xl">
         {title}
       </h2>
