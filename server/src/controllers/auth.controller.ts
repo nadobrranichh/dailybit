@@ -23,11 +23,11 @@ export async function login(req: Request, res: Response, next: NextFunction) {
   const { email, password } = req.body;
 
   const user = await prisma.user.findUnique({ where: { email } });
-  if (!user) return res.status(400).json({ error: "Invalid credentials" });
+  if (!user) return res.status(400).json({ message: "Invalid credentials" });
 
   const isPasswordValid = await argon2.verify(user.passwordHash, password);
   if (!isPasswordValid)
-    return res.status(400).json({ error: "Invalid credentials" });
+    return res.status(400).json({ message: "Invalid credentials" });
 
   const accessToken = jwt.sign({ id: user.id }, JWT_SECRET, {
     expiresIn: "1d",
