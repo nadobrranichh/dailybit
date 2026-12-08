@@ -11,3 +11,22 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  name String
+  passwordHash String
+
+  todos Todo[]
+}
+
+model Todo {
+  id String @id @default(uuid())
+  title String
+  description String
+  status String
+  userId Int
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
