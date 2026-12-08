@@ -1,9 +1,15 @@
+"use client";
 import Button from "@/src/components/Button";
+import TaskForm from "@/src/components/forms/TaskForm";
 import Header from "@/src/components/Header";
+import Modal from "@/src/components/Modal";
 import TodoItem from "@/src/components/TodoItem";
 import { Todo } from "@/src/types";
+import { useState } from "react";
 
 export default function TodosPage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
   return (
     <main className="min-h-screen flex flex-col bg-olive-800 gap-20">
       <Header />
@@ -19,12 +25,18 @@ export default function TodosPage() {
         </div>
         <div className="flex items-center justify-between">
           <p className="text-xl font-bold">Tasks:</p>
-          <Button className="bg-olive-700">+ Add</Button>
+          <Button className="bg-olive-700" onClick={() => setIsModalOpen(true)}>
+            + Add
+          </Button>
         </div>
         {/* {todos.map((t) => (
           <TodoItem todo={t} key={t.id} />
         ))} */}
       </div>
+
+      <Modal open={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <TaskForm onDone={() => setIsModalOpen(false)} />
+      </Modal>
     </main>
   );
 }
